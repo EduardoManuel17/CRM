@@ -1,0 +1,321 @@
+/* =========================
+   Base
+========================= */
+:root{
+  --blue:#3ea0d4;
+  --blue-dark:#2f86b3;
+  --bg:#f2f4f7;
+  --panel:#ffffff;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --soft:#eef2f6;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color:#111;
+  font-size: 1rem;          /* unidad relativa base */
+  line-height: 1.35;
+}
+
+/* links */
+a{ color: var(--blue-dark); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+
+/* =========================
+   Top bar
+========================= */
+header{
+  background: var(--blue);
+  color:#fff;
+  padding: 0.9rem 1.2rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 1rem;
+}
+
+header .logo{
+  color:#fff;
+  font-weight:700;
+  font-size: 1.1rem;
+}
+
+header nav ul{
+  list-style:none;
+  display:flex;
+  gap: 1.2rem;
+}
+
+header nav a{
+  color:#fff;
+  padding: .35rem .6rem;
+  border-radius: .25rem;
+}
+header nav a:hover{
+  background: rgba(255,255,255,.18);
+  text-decoration:none;
+}
+
+/* =========================
+   3-column layout
+========================= */
+#box{
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 1.2rem;
+  display:flex;
+  gap: 1.2rem;
+  align-items:flex-start;
+}
+
+/* left rail */
+#railLeft{
+  flex: 0 0 16rem;          /* ancho fijo relativo */
+}
+
+/* center */
+#middle{
+  flex: 1 1 auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: .35rem;
+  padding: 1rem 1.2rem 1.4rem;
+  min-width: 0;
+}
+
+/* right rail */
+aside{
+  flex: 0 0 18rem;
+}
+
+/* =========================
+   Left rail blocks
+========================= */
+.alertLeft{
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: .35rem;
+  padding: .9rem;
+  margin-bottom: 1rem;
+}
+
+.alertLeft strong{ display:block; margin-bottom:.2rem; }
+.alertLeft a{ font-size:.95rem; }
+
+.great{
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: .35rem;
+  margin-bottom: 1rem;
+  overflow:hidden;
+}
+
+.great h3{
+  background: #d9eaf6;
+  color:#0f172a;
+  font-size: 1rem;
+  font-weight:700;
+  padding: .7rem .9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.great ul{ list-style:none; padding: .6rem .7rem; }
+
+/* left menu (Contactos/Tareas/...) */
+nav.great ul{ padding: .6rem .7rem; }
+nav.great li a{
+  display:block;
+  padding: .45rem .55rem;
+  border-radius: .25rem;
+}
+nav.great li a:hover{
+  background: var(--soft);
+  text-decoration:none;
+}
+
+/* Recent messages list (con flotantes dentro de la lista) */
+#recentMessageList li{
+  padding: .55rem .4rem;
+  border-bottom: 1px solid var(--border);
+  overflow:auto;            /* limpia floats */
+}
+#recentMessageList li:last-child{ border-bottom:none; }
+
+.blockIcon{
+  float:left;               /* float como en tu captura */
+  width: 2rem;
+  height: 2rem;
+  margin-right: .6rem;
+  margin-top: .1rem;
+}
+#recentMessageList p{
+  margin:0;
+  font-size: .95rem;
+  color: #111;
+}
+#recentMessageList p br + *{ color: var(--muted); }
+
+/* =========================
+   Middle content (Factura)
+========================= */
+.breadcrumb{
+  font-size: .9rem;
+  color: var(--muted);
+  margin-bottom: .35rem;
+}
+.breadcrumb a{ color: var(--blue-dark); }
+
+#middle h2{
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin: .2rem 0 1rem;
+}
+
+/* Company / Client boxes as “both floated” */
+#company, #clientInfo{
+  width: 47%;
+  background: #fff;
+  padding: .25rem 0;
+  font-size: .95rem;
+  color:#111;
+}
+#company h4, #clientInfo h4{
+  margin: 0 0 .25rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+#company{ float:left; }
+#clientInfo{ float:right; text-align:left; }
+
+/* hr and clear floats */
+hr{
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.2rem 0 1rem;
+  clear: both;              /* importante para que no se suba el contenido */
+}
+
+/* =========================
+   Table (libros)
+========================= */
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size: .95rem;
+}
+
+thead th{
+  text-align:left;
+  font-weight:700;
+  padding: .55rem .55rem;
+  border-bottom: 1px solid var(--border);
+  color:#0f172a;
+}
+
+tbody td{
+  vertical-align:top;
+  padding: .8rem .55rem;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+tbody tr:last-child td{ border-bottom:none; }
+
+tbody img{
+  display:block;
+  width: 3.9rem;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: .2rem;
+}
+
+/* =========================
+   Send button (display:block)
+========================= */
+.SendButton{
+  display:inline-block;
+  background: var(--blue);
+  color:#fff;
+  padding: .55rem .85rem;
+  border-radius: .3rem;
+  font-weight:700;
+}
+.SendButton:hover{
+  background: var(--blue-dark);
+  text-decoration:none;
+}
+
+/* =========================
+   Right rail
+========================= */
+#chList li{
+  display:flex;
+  align-items:center;
+  gap: .8rem;
+  padding: .55rem .35rem;
+  border-bottom: 1px solid var(--border);
+}
+#chList li:last-child{ border-bottom:none; }
+
+.chNumber{
+  display:inline-flex;
+  width: 2.4rem;
+  justify-content:center;
+  font-weight:800;
+  font-size: 1.4rem;
+  color:#111;
+}
+#chList p{ margin:0; color:#111; }
+
+/* Best sellers (floats inside list like screenshot) */
+#sellList li{
+  padding: .6rem .35rem;
+  border-bottom: 1px solid var(--border);
+  overflow:auto;            /* limpia floats */
+}
+#sellList li:last-child{ border-bottom:none; }
+
+.boxBook{
+  float:left;               /* float como en la imagen */
+  width: 3.2rem;
+  height: auto;
+  margin-right: .6rem;
+  border: 1px solid var(--border);
+  border-radius: .2rem;
+}
+
+.bookTitle{
+  margin: .1rem 0 0;
+  font-size: .95rem;
+}
+.bookTitle a{ color: var(--blue-dark); }
+
+/* =========================
+   Responsive (unidades relativas y reflujo)
+========================= */
+@media (max-width: 62rem){
+  #box{
+    flex-wrap:wrap;
+  }
+  #railLeft, aside{
+    flex: 1 1 18rem;
+  }
+  #middle{
+    flex: 1 1 100%;
+    order: 3;
+  }
+  #company, #clientInfo{
+    float:none;
+    width:100%;
+  }
+  #clientInfo{ margin-top: .8rem; }
+  hr{ clear:both; }
+}
+
+/* Intercambiar columna izquierda con el centro */
+#railLeft { order: 1; }   /* ahora va a la izquierda */
+#middle   { order: 2; }   /* ahora va al centro */
+aside     { order: 3; }   /* se queda a la derecha */
